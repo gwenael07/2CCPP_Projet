@@ -6,6 +6,8 @@
 #include "Class/Couleurs/Couleurs.h"
 #include "Class/Salles/Salles.h"
 #include "Class/Programme/Programme.h"
+#include "Class/Conflit/Conflit.h"
+#include "Class/Statistique/Statistique.h"
 
 #include <iostream>
 #include <memory>
@@ -131,6 +133,23 @@ int main() {
     film->afficher();
     std::cout << film->serialiser() << std::endl;
     std::cout << "\n-----------------TEST-----------------" << std::endl;
+
+    // ---------- Petite verif Conflit + Statistique ----------
+    std::cout << "\n===== VERIF CONFLIT / STAT =====" << std::endl;
+    {
+        auto salle = std::make_shared<Salles>("Grande Salle", 300);
+        auto fete1 = std::make_shared<Fetes>("Fete 1", "14/11/2026", "20:00", 120, 10.0, 100, 0, salle, "Disco");
+        auto fete2 = std::make_shared<Fetes>("Fete 2", "14/11/2026", "21:00", 60, 20.0, 100, 0, salle, "Rock");
+        auto fete3 = std::make_shared<Fetes>("Fete 3", "14/11/2026", "22:00", 60, 30.0, 100, 0, salle, "Electro");
+
+        verifier(Conflit::chevauche(*fete1, *fete2),  "Conflit : 21h pendant 20h-22h -> conflit");
+        verifier(!Conflit::chevauche(*fete1, *fete3), "Conflit : 22h pile a la fin -> pas de conflit");
+
+        Statistique<double> prix({10.0, 20.0, 30.0});
+        verifier(prix.minimum() == 10.0, "Stat : minimum = 10");
+        verifier(prix.maximum() == 30.0, "Stat : maximum = 30");
+        verifier(prix.moyenne() == 20.0, "Stat : moyenne = 20");
+    }
 
     return nombre_echecs == 0 ? 0 : 1;
 }

@@ -3,6 +3,7 @@
 //
 
 #include "Programme.h"
+#include "../Conflit/Conflit.h"
 #include <algorithm>
 #include <iostream>
 
@@ -97,4 +98,28 @@ void Programme::afficher_evenements() {
         std::cout << "[" << i << "] ";
         liste_evenements[i]->afficher();
     }
+}
+
+Statistique<double> Programme::statistiquesPrix() {
+    Statistique<double> stats;
+    for (const auto& evenement : liste_evenements) {
+        stats.ajouter(evenement->getPrix());
+    }
+    return stats;
+}
+
+Statistique<int> Programme::statistiquesFrequentation() {
+    Statistique<int> stats;
+    for (const auto& evenement : liste_evenements) {
+        stats.ajouter(evenement->getPlaceReservees());
+    }
+    return stats;
+}
+
+Statistique<int> Programme::statistiquesDurees() {
+    Statistique<int> stats;
+    for (const auto& evenement : liste_evenements) {
+        stats.ajouter(evenement->getDuree());
+    }
+    return stats;
 }
