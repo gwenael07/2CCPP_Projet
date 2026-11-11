@@ -21,7 +21,7 @@ public:
     Programme();
 
     bool ajouter_salle(std::shared_ptr<Salles> salle);
-    void supprimer_salle(std::shared_ptr<Salles> salle);
+    bool supprimer_salle(std::shared_ptr<Salles> salle);
     std::shared_ptr<Salles> rechercher_salle(int id);
 
     bool ajouter_evenement(std::shared_ptr<Evenement> evenement);

@@ -12,9 +12,16 @@ add_executable(2CCPP_Projet Main.cpp
         Class/Evenements/sous_Evenements/Theatres/Theatres.cpp
         Class/Couleurs/Couleurs.cpp
         Class/Salles/Salles.cpp
-        Class/Salles/Salles.h
         Class/Programme/Programme.cpp
-        Class/Programme/Programme.h
         Class/Conflit/Conflit.cpp
+        Class/Sauvegarde/Sauvegarde.cpp
+        Main.cpp
+        Class/Application/Application.cpp
 
 )
+
+foreach(fichier Salle.txt Evenement.txt)
+    if(NOT EXISTS ${CMAKE_BINARY_DIR}/${fichier})
+        file(COPY ${CMAKE_SOURCE_DIR}/${fichier} DESTINATION ${CMAKE_BINARY_DIR})
+    endif()
+endforeach()

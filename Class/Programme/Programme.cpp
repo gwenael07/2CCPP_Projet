@@ -20,10 +20,16 @@ bool Programme::ajouter_salle(std::shared_ptr<Salles> salle) {
     return true;
 }
 
-void Programme::supprimer_salle(std::shared_ptr<Salles> salle) {
+bool Programme::supprimer_salle(std::shared_ptr<Salles> salle) {
+    for (const auto& evenement : liste_evenements) {
+        if (evenement->getSalle() == salle) {
+            return false;
+        }
+    }
     liste_salles.erase(
         std::remove(liste_salles.begin(), liste_salles.end(), salle),
         liste_salles.end());
+    return true;
 }
 
 std::shared_ptr<Salles> Programme::rechercher_salle(int id) {
@@ -39,6 +45,9 @@ bool Programme::ajouter_evenement(std::shared_ptr<Evenement> evenement) {
         return false;
     }
     if (std::find(liste_evenements.begin(), liste_evenements.end(), evenement) != liste_evenements.end()) {
+        return false;
+    }
+    if (std::find(liste_salles.begin(), liste_salles.end(), evenement->getSalle()) == liste_salles.end()) {
         return false;
     }
     if (Conflit::verifierConflit(*this, *evenement)) {

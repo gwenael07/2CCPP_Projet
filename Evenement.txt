@@ -1,0 +1,8 @@
+# Type;nom;date;horaire;duree;prix;places_vendables;places_reservees;salle;...
+Concert;Nuit Jazz;14/11/2026;20:30;120;25;300;180;Grande Salle;Miles Quartet,Ella Trio;Jazz
+Concert;Concert de Noel;20/12/2026;20:00;120;35;300;250;Grande Salle;Chorale de Tours;Classique
+Theatre;Le Misanthrope;20/11/2026;19:00;150;18;60;45;Studio;20;Comedie
+Theatre;Huis clos;27/11/2026;20:00;100;15;60;12;Studio;0;Drame
+Film;Dune;05/12/2026;21:00;180;9.5;120;98;Salle Jazz;166;SF;12
+Film;Le Roi Lion;06/12/2026;14:00;110;7;120;120;Salle Jazz;88;Animation;0
+Fete;Soiree 80s;31/12/2026;22:00;300;15;300;210;Grande Salle;Annees 80

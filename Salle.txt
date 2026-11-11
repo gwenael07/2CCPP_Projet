@@ -1,0 +1,5 @@
+# nom;capacite
+Grande Salle;300
+Studio;60
+Salle Jazz;120
+Salle sa;120
