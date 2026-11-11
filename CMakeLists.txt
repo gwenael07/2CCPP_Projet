@@ -13,5 +13,7 @@ add_executable(2CCPP_Projet Main.cpp
         Class/Couleurs/Couleurs.cpp
         Class/Salles/Salles.cpp
         Class/Salles/Salles.h
+        Class/Programme/Programme.cpp
+        Class/Programme/Programme.h
 
 )
