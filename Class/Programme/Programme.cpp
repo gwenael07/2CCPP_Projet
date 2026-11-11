@@ -41,6 +41,9 @@ bool Programme::ajouter_evenement(std::shared_ptr<Evenement> evenement) {
     if (std::find(liste_evenements.begin(), liste_evenements.end(), evenement) != liste_evenements.end()) {
         return false;
     }
+    if (Conflit::verifierConflit(*this, *evenement)) {
+        return false;
+    }
     liste_evenements.push_back(evenement);
     return true;
 }

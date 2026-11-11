@@ -8,6 +8,7 @@
 #include <vector>
 #include "../Salles/Salles.h"
 #include "../Evenements/Evenement.h"
+#include "../Statistique/Statistique.h"
 
 
 class Salles;
@@ -30,6 +31,10 @@ public:
     void trier_par_date();
     void afficher_salles();
     void afficher_evenements();
+
+    Statistique<double> statistiquesPrix();
+    Statistique<int> statistiquesFrequentation();
+    Statistique<int> statistiquesDurees();
 
 
 
