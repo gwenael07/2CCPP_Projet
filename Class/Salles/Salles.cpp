@@ -33,7 +33,7 @@ void Salles::afficher() {
     std::cout << Couleurs::GRAS << Couleurs::GRIS << "|--- " << Couleurs::BLEU <<"Salle "<< this->nom << Couleurs::RESET;
     std::cout << Couleurs::GRIS << " | " << Couleurs::VERT << "Capacite : " << Couleurs::RESET
               << Couleurs::JAUNE << this->capacite << " places" << Couleurs::RESET;
-    std::cout << Couleurs::GRAS << Couleurs::GRIS <<" ---|"<<std::endl;
+    std::cout << Couleurs::GRAS << Couleurs::GRIS <<" ---|"<<Couleurs::RESET<<std::endl;
 }
 
 

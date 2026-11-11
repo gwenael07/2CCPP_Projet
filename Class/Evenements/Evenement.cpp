@@ -105,3 +105,9 @@ void Evenement::afficher()const {
               << Couleurs::VERT << placeDisponible() << " dispo" << Couleurs::RESET
               << " / " << place_reservees << " reservees\n";
 }
+
+int Evenement::getAnnee() const { return annee; }
+int Evenement::getMois() const { return mois; }
+int Evenement::getJour() const { return jour; }
+int Evenement::getHeure() const { return heure; }
+int Evenement::getMinute() const { return minute; }

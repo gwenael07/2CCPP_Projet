@@ -36,9 +36,17 @@ public:
     void reserver(int nombre_place);
     int placeDisponible()const;
 
+    int getAnnee() const;
+    int getMois() const;
+    int getJour() const;
+    int getHeure() const;
+    int getMinute() const;
+    
     virtual void afficher()const;
     virtual std::string serialiser()const;
     virtual std::string getType()const;
+
+
 
 };
 
