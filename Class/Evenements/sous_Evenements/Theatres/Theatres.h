@@ -18,12 +18,12 @@ public:
              int duree_minutes,
              double prix,
              int place_vendables,
-             const std::string& salle,
+             std::shared_ptr<Salles> salle,
              int pause,
              const std::string& genre,
              int place_reservees = 0);
 
-    std::string type() const override;
+    std::string getType() const override;
     void afficher() const override;
     std::string serialiser() const override;
 
