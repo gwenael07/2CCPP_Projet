@@ -28,13 +28,19 @@ private:
     std::shared_ptr<Salles> salle;
 
 public:
-    // date = "09/11/2026"
-    // horaire = "15:51"
     Evenement(std::string nom, std::string date, std::string horaire,
             int duree, double prix, int place_disponible,
             int place_reservees, std::shared_ptr<Salles> salle);
+    virtual ~Evenement() = default;
+
     void reserver(int nombre_place);
     int placeDisponible()const;
+
+    std::string getNom() const;
+    int getDuree() const;
+    double getPrix() const;
+    int getPlaceReservees() const;
+    std::shared_ptr<Salles> getSalle() const;
 
     int getAnnee() const;
     int getMois() const;
@@ -44,7 +50,7 @@ public:
     
     virtual void afficher()const;
     virtual std::string serialiser()const;
-    virtual std::string getType()const;
+    virtual std::string getType()const = 0;
 
 
 

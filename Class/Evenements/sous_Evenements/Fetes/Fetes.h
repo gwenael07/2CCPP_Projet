@@ -12,24 +12,20 @@
 #include <string>
 
 class Fetes : public Evenement {
-public:
-    Fetes(const std::string& titre,
-          const std::string& date,
-          int duree_minutes,
-          double prix,
-          int place_vendables,
-          std::shared_ptr<Salles> salle,
-          const std::string& genre,
-          int place_reservees = 0);
-
-    std::string getType() const override;
-    void afficher() const override;
-    std::string serialiser() const override;
-
-    const std::string& get_genre() const;
-
 private:
     std::string genre;
+
+public:
+    Fetes(std::string nom, std::string date, std::string horaire,
+          int duree, double prix, int place_disponible,
+          int place_reservees, std::shared_ptr<Salles> salle,
+          std::string genre);
+
+    void afficher() const override;
+    std::string serialiser() const override;
+    std::string getType() const override;
+
+    std::string getGenre() const;
 };
 
 

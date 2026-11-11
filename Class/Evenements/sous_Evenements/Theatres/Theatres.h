@@ -12,27 +12,22 @@
 #include <string>
 
 class Theatres : public Evenement {
-public:
-    Theatres(const std::string& titre,
-             const std::string& date,
-             int duree_minutes,
-             double prix,
-             int place_vendables,
-             std::shared_ptr<Salles> salle,
-             int pause,
-             const std::string& genre,
-             int place_reservees = 0);
+private:
+    int entracte;
+    std::string genre;
 
-    std::string getType() const override;
+public:
+    Theatres(std::string nom, std::string date, std::string horaire,
+             int duree, double prix, int place_disponible,
+             int place_reservees, std::shared_ptr<Salles> salle,
+             int entracte, std::string genre);
+
     void afficher() const override;
     std::string serialiser() const override;
+    std::string getType() const override;
 
-    int get_pause() const;
-    const std::string& get_genre() const;
-
-private:
-    int pause;
-    std::string genre;
+    int getEntracte() const;
+    std::string getGenre() const;
 };
 
 

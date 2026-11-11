@@ -6,6 +6,8 @@
 #include "../Couleurs/Couleurs.h"
 #include <iostream>
 #include <ctime>
+#include <sstream>
+#include <stdexcept>
 
 // fonction pour avoir des dates valide
 bool validerDateStandard(int jour, int mois, int annee) {
@@ -84,18 +86,26 @@ void Evenement::reserver(int nombre_place) {
     std::cout <<Couleurs::VERT<< "Reservation reussie de " << nombre_place << " place(s) pour l'evenement \"" << nom <<Couleurs::RESET << "\"" <<std::endl;
 }
 
+static std::string deuxChiffres(int valeur) {
+    return (valeur < 10 ? "0" : "") + std::to_string(valeur);
+}
 std::string Evenement::serialiser()const{
-    return nom + ";" + std::to_string(jour) + "/" + std::to_string(mois) + "/" + std::to_string(annee) +
-           ";" + std::to_string(heure) + ":" + std::to_string(minute) +
-           ";" + std::to_string(prix) + ";" + std::to_string(place_disponible) + ";" + std::to_string(place_reservees);
+    std::ostringstream prixTexte;
+    prixTexte << prix;
+
+    return getType() + ";" + nom
+         + ";" + deuxChiffres(jour) + "/" + deuxChiffres(mois) + "/" + std::to_string(annee)
+         + ";" + deuxChiffres(heure) + ":" + deuxChiffres(minute)
+         + ";" + std::to_string(duree)
+         + ";" + prixTexte.str()
+         + ";" + std::to_string(place_disponible)
+         + ";" + std::to_string(place_reservees)
+         + ";" + (salle ? salle->getNom() : "");
 }
 
-std::string Evenement::getType()const {
-    return "Evenement";
-}
 
 void Evenement::afficher()const {
-    std::cout << Couleurs::GRAS << Couleurs::BLEU << "+-- Evenement : " << Couleurs::CYAN << nom << Couleurs::RESET << "\n";
+    std::cout << Couleurs::GRAS << Couleurs::BLEU << "+-- " << getType() << " : " << Couleurs::CYAN << nom << Couleurs::RESET << "\n";
     std::cout << Couleurs::BLEU << "|-- " << Couleurs::GRIS << "Date : " << Couleurs::RESET
               << (jour < 10 ? "0" : "") << jour << "/"
               << (mois < 10 ? "0" : "") << mois << "/" << annee
@@ -111,3 +121,8 @@ int Evenement::getMois() const { return mois; }
 int Evenement::getJour() const { return jour; }
 int Evenement::getHeure() const { return heure; }
 int Evenement::getMinute() const { return minute; }
+std::string Evenement::getNom() const { return nom; }
+int Evenement::getDuree() const { return duree; }
+double Evenement::getPrix() const { return prix; }
+int Evenement::getPlaceReservees() const { return place_reservees; }
+std::shared_ptr<Salles> Evenement::getSalle() const { return salle; }

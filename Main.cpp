@@ -27,21 +27,23 @@ void verifier(bool condition, const std::string& message) {
 
 int main() {
     Programme programme;
+    Couleurs::activer();
 
     // ---------- Creation des objets de test ----------
     auto salle_a = std::make_shared<Salles>("Grande Salle", 300);
     auto salle_b = std::make_shared<Salles>("Petite Salle", 80);
     auto salle_c = std::make_shared<Salles>("Salle Jazz", 120);
 
-    // nom, date, horaire, duree, prix, places dispo, places reservees, salle
-    auto evenement_decembre = std::make_shared<Evenement>(
-        "Concert de Noel", "20/12/2026", "20:00", 120, 35.0, 300, 0, salle_a);
-    auto evenement_novembre_soir = std::make_shared<Evenement>(
-        "Theatre", "05/11/2026", "20:30", 90, 20.0, 80, 0, salle_b);
-    auto evenement_novembre_matin = std::make_shared<Evenement>(
-        "Film du matin", "05/11/2026", "09:15", 110, 8.0, 120, 0, salle_c);
-    auto evenement_janvier = std::make_shared<Evenement>(
-        "Fete du nouvel an", "15/01/2027", "21:00", 180, 15.0, 300, 0, salle_a);
+    // Evenement est abstraite -> on cree des sous-classes
+    auto evenement_decembre = std::make_shared<Concerts>(
+        "Concert de Noel", "20/12/2026", "20:00", 120, 35.0, 300, 0, salle_a,
+        std::vector<std::string>{"Chorale de Tours"}, "Classique");
+    auto evenement_novembre_soir = std::make_shared<Theatres>(
+        "Theatre", "05/11/2026", "20:30", 90, 20.0, 80, 0, salle_b, 15, "Comedie");
+    auto evenement_novembre_matin = std::make_shared<Films>(
+        "Film du matin", "05/11/2026", "09:15", 110, 8.0, 120, 0, salle_c, 100, "Animation", 0);
+    auto evenement_janvier = std::make_shared<Fetes>(
+        "Fete du nouvel an", "15/01/2027", "21:00", 180, 15.0, 300, 0, salle_a, "Nouvel an");
 
     // ---------- Test des salles ----------
     std::cout << "\n===== TEST DES SALLES =====" << std::endl;
@@ -122,6 +124,13 @@ int main() {
     // ---------- Resume ----------
     std::cout << "\n===== RESUME =====" << std::endl;
     std::cout << nombre_reussis << " tests reussis, " << nombre_echecs << " echecs." << std::endl;
+
+    std::cout << "\n-----------------TEST-----------------" << std::endl;
+    auto film = std::make_shared<Films>("Dune", "05/12/2026", "21:00", 180, 9.5, 80, 0,salle_a , 166, "SF", 12);
+    programme.ajouter_evenement(film);
+    film->afficher();
+    std::cout << film->serialiser() << std::endl;
+    std::cout << "\n-----------------TEST-----------------" << std::endl;
 
     return nombre_echecs == 0 ? 0 : 1;
 }

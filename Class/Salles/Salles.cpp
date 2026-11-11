@@ -3,7 +3,7 @@
 //
 
 #include "Salles.h"
-#include "../Couleurs/couleurs.h"
+#include "../Couleurs/Couleurs.h"
 
 #include <iostream>
 #include <ostream>

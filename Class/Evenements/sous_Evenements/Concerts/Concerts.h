@@ -13,7 +13,20 @@
 
 class Concerts : public Evenement {
 private:
-    
+    std::vector<std::string> liste_artiste;
+    std::string style;
+
+public:
+    Concerts(std::string nom, std::string date, std::string horaire,
+             int duree, double prix, int place_disponible,
+             int place_reservees, std::shared_ptr<Salles> salle,
+             std::vector<std::string> liste_artiste, std::string style);
+    void afficher() const override;
+    std::string serialiser() const override;
+    std::string getType() const override;
+
+    std::vector<std::string> getListeArtiste() const;
+    std::string getStyle() const;
 };
 
 
