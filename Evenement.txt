@@ -6,3 +6,4 @@ Theatre;Huis clos;27/11/2026;20:00;100;15;60;12;Studio;0;Drame
 Film;Dune;05/12/2026;21:00;180;9.5;120;98;Salle Jazz;166;SF;12
 Film;Le Roi Lion;06/12/2026;14:00;110;7;120;120;Salle Jazz;88;Animation;0
 Fete;Soiree 80s;31/12/2026;22:00;300;15;300;210;Grande Salle;Annees 80
+Prestation;Atelier poterie;12/12/2026;10:00;180;12;40;15;Studio;Atelier

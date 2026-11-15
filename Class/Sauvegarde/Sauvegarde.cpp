@@ -8,6 +8,7 @@
 #include "../Evenements/sous_Evenements/Theatres/Theatres.h"
 #include "../Evenements/sous_Evenements/Films/Films.h"
 #include "../Evenements/sous_Evenements/Fetes/Fetes.h"
+#include "../Evenements/sous_Evenements/Prestations/Prestations.h"
 
 #include <fstream>
 #include <iostream>
@@ -204,7 +205,7 @@ void Sauvegarde::chargerSalles(Programme& programme) {
 // =====================================================================
 
 std::vector<std::string> Sauvegarde::typesConnus() {
-    return {"Concert", "Theatre", "Film", "Fete"};
+    return {"Concert", "Theatre", "Film", "Fete", "Prestation"};
 }
 
 std::vector<std::string> Sauvegarde::champsSpecifiques(const std::string& type) {
@@ -212,6 +213,7 @@ std::vector<std::string> Sauvegarde::champsSpecifiques(const std::string& type) 
     if (type == "Theatre") return {"entracte en minutes (0 = aucun)", "genre"};
     if (type == "Film")    return {"duree du film en minutes", "genre", "limite d'age (0 = tous publics)"};
     if (type == "Fete")    return {"genre"};
+    if (type == "Prestation") return {"genre (ex: Atelier, Conference, Exposition)"};
     throw std::runtime_error("type d'evenement inconnu : \"" + type + "\"");
 }
 
@@ -279,6 +281,10 @@ std::shared_ptr<Evenement> Sauvegarde::creerEvenement(const std::vector<std::str
     }
     if (type == "Fete") {
         return std::make_shared<Fetes>(nom, date, horaire, duree, prix,
+            placesVendables, placesReservees, salle, c[9]);
+    }
+    if (type == "Prestation") {
+        return std::make_shared<Prestations>(nom, date, horaire, duree, prix,
             placesVendables, placesReservees, salle, c[9]);
     }
     throw std::runtime_error("type d'evenement inconnu : \"" + type + "\"");
