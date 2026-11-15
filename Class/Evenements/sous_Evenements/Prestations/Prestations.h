@@ -1,9 +1,6 @@
 //
 // Created by jeanb on 15/11/2026.
 //
-// NOUVEAU TYPE D'EVENEMENT (ajoute en fin de projet, comme demande par le sujet)
-// Une prestation = un Evenement + un genre (ex: "Atelier", "Conference", "Exposition")
-//
 
 #ifndef INC_2CCPP_PROJET_PRESTATIONS_H
 #define INC_2CCPP_PROJET_PRESTATIONS_H
